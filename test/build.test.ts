@@ -47,7 +47,7 @@ describe('build', () => {
 
   it('lets video uploads reach Ogen storage, with a reason for reviewers', () => {
     const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'))
-    expect(manifest.networkAccess.allowedDomains).toEqual(['https://api.getogen.com', 'https://assets.getogen.com'])
+    expect(manifest.networkAccess.allowedDomains).toEqual(['https://api.getogen.com', 'https://plugin-assets.getogen.com'])
     expect(manifest.networkAccess.devAllowedDomains).toContain('https://*.r2.cloudflarestorage.com')
     expect(manifest.networkAccess.reasoning).toMatch(/video/)
   })
@@ -113,7 +113,7 @@ describe('verify-release', () => {
 
   it('rejects allowedDomains missing a production origin', () => {
     const dir = release((m) => (m.networkAccess.allowedDomains = ['https://api.getogen.com']))
-    expect(verify('--dir', dir)).toContain('allowedDomains is missing https://assets.getogen.com')
+    expect(verify('--dir', dir)).toContain('allowedDomains is missing https://plugin-assets.getogen.com')
   })
 
   it('rejects a tag that is not the package version', () => {

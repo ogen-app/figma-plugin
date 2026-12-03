@@ -56,7 +56,7 @@ reviews:
     - path: "manifest.json"
       instructions: |
         networkAccess.allowedDomains must list only production origins: the
-        API (api.getogen.com) and Ogen's storage (assets.getogen.com);
+        API (api.getogen.com) and Ogen's storage (plugin-assets.getogen.com);
         localhost and non-production environments (api.dev.getogen.com, the
         dev R2 host *.r2.cloudflarestorage.com) belong in devAllowedDomains.
         Flag any wildcard in allowedDomains or a reasoning field that does

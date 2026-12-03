@@ -55,6 +55,6 @@ CON-347.
 6. **Storage**: does the PUT to the presigned R2 URL work from the plugin
    iframe (origin `null`) with the bucket's CORS rules, and does Figma accept
    `https://*.r2.cloudflarestorage.com` in `devAllowedDomains`? (Production
-   allows only `https://assets.getogen.com`, CON-543.)
+   allows only `https://plugin-assets.getogen.com`, CON-543.)
 
 Result: _not yet run_

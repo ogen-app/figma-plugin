@@ -30,7 +30,7 @@ every update after that. The first listing is tracked in
 - **Each build is tied to one API.** The Ogen API origin is compiled into the
   bundle (`__API_BASE__`) and must be listed in `manifest.json` →
   `networkAccess.allowedDomains`, which Figma enforces. Production allows
-  `https://api.getogen.com` and Ogen's storage, `https://assets.getogen.com`.
+  `https://api.getogen.com` and Ogen's storage, `https://plugin-assets.getogen.com`.
   The Community listing shows these domains under "Network access".
 
 ## Versioning
@@ -59,14 +59,14 @@ every update after that. The first listing is tracked in
         -H 'Access-Control-Request-Headers: content-type' | grep -i access-control
       ```
       Expect `Access-Control-Allow-Origin: *`.
-- [ ] **Storage is served from `assets.getogen.com`.** The plugin uploads
+- [ ] **Storage is served from `plugin-assets.getogen.com`.** The plugin uploads
       videos to Ogen's storage and downloads post media from it for campaign
       boards, through short-lived signed URLs the API issues, from origin
-      `null`. Figma only lets it reach `https://assets.getogen.com`, so every
+      `null`. Figma only lets it reach `https://plugin-assets.getogen.com`, so every
       signed URL the production API hands the plugin (video presign, board
       media) must be on that host: R2's own presigned URLs live on
       `<account>.r2.cloudflarestorage.com`, which a published plugin can't
-      reach (CON-543). `assets.getogen.com` must answer CORS for the plugin:
+      reach (CON-543). `plugin-assets.getogen.com` must answer CORS for the plugin:
       `Access-Control-Allow-Origin: *`, methods `PUT, GET`, header
       `content-type`. `*` is safe here: the signed URL is already the
       credential, and no cookies are involved. Without `GET`, board media
@@ -74,7 +74,7 @@ every update after that. The first listing is tracked in
       console. Without `PUT`, video sends fail with "Could not reach Ogen
       storage". Check it (no signed URL needed):
       ```sh
-      curl -si -X OPTIONS 'https://assets.getogen.com/cors-check' \
+      curl -si -X OPTIONS 'https://plugin-assets.getogen.com/cors-check' \
         -H 'Origin: null' -H 'Access-Control-Request-Method: PUT' \
         -H 'Access-Control-Request-Headers: content-type' | grep -i access-control
       ```
@@ -289,7 +289,7 @@ Keep the copy and artwork in version control, for example under
 | Thumbnail | 1920 × 1080 px |
 | Carousel | Up to 9 images or videos: Connect, Send screen, campaign tree, Result |
 | Support contact | A shared support address or URL, not a personal one |
-| Network access | Shown automatically from `allowedDomains` (`api.getogen.com`, `assets.getogen.com`) |
+| Network access | Shown automatically from `allowedDomains` (`api.getogen.com`, `plugin-assets.getogen.com`) |
 | Contributors | Ogen maintainers who may publish updates |
 | Playground file | Optional: a sample file with a few frames to try |
 
@@ -301,7 +301,7 @@ Facts for the security disclosure form:
   and node id, and the Figma file name. Nothing else from the document is
   read or sent.
 - **Where it goes:** only Ogen: the Ogen API (`api.getogen.com`) and Ogen's
-  storage (`assets.getogen.com`), which videos are uploaded to and board
+  storage (`plugin-assets.getogen.com`), which videos are uploaded to and board
   media is downloaded from, through short-lived signed URLs the API issues. The plugin has no third-party services and no analytics.
 - **Authentication:** a one-time pairing in the browser gives the plugin a
   revocable token, scoped to one Ogen workspace. The token can only upload

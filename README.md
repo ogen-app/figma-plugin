@@ -82,7 +82,7 @@ publishable production build (real plugin id, production domains only, no
 development origin or dev readout in the bundle).
 
 There is one `manifest.json` for both builds. `allowedDomains` holds the
-production API and Ogen's storage (`https://assets.getogen.com`), and
+production API and Ogen's storage (`https://plugin-assets.getogen.com`), and
 `devAllowedDomains` holds localhost, the dev environment
 (`https://api.dev.getogen.com`) and the R2 API host the dev environment signs
 storage URLs on (`https://*.r2.cloudflarestorage.com`), which Figma only
@@ -265,7 +265,7 @@ a plain run on a board page opens Boards.
   as the frame's image fill, one at a time, with progress. Sync does the
   same for new posts and for placeholders nobody has touched. A frame that
   still holds only its image from Ogen isn't sent again: that image is
-  already on the post. Storage (`assets.getogen.com` in production) must
+  already on the post. Storage (`plugin-assets.getogen.com` in production) must
   allow `GET` from the plugin's `null` origin.
 - **Stored state** (`src/shared/board.ts`): each frame carries its post in
   plugin data (`ogen`), which duplicating copies: a duplicated slide joins
@@ -329,7 +329,7 @@ Release workflow attached to its draft GitHub release, because Figma uploads
   (see [RELEASE.md](RELEASE.md) prerequisites).
 - The production API origin is assumed to be `https://api.getogen.com`. Update
   `manifest.json` and `scripts/origins.mjs` if it differs.
-- Production storage URLs must be on `https://assets.getogen.com`, the only
+- Production storage URLs must be on `https://plugin-assets.getogen.com`, the only
   storage origin a published plugin may reach. The API still signs them on
   R2's S3 host, so video sends and board media won't work in production
   until [CON-543](https://linear.app/ogen/issue/CON-543) lands.
