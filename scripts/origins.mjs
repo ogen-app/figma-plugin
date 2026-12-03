@@ -7,4 +7,4 @@ export const DEFAULT_API = {
 
 // PROD_DOMAINS is exactly what a published manifest's allowedDomains may
 // hold: the API and Ogen's storage.
-export const PROD_DOMAINS = [DEFAULT_API.prod, 'https://assets.getogen.com']
+export const PROD_DOMAINS = [DEFAULT_API.prod, 'https://plugin-assets.getogen.com']
