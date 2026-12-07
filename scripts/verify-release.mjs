@@ -13,8 +13,6 @@ import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { DEFAULT_API, PROD_DOMAINS } from './origins.mjs'
 
-const PLACEHOLDER_ID = 'ogen-send-to-ogen'
-
 const { values: args } = parseArgs({ options: { tag: { type: 'string' }, dir: { type: 'string', default: '.' } } })
 
 const manifest = JSON.parse(await readFile(join(args.dir, 'manifest.json'), 'utf8'))
@@ -33,7 +31,7 @@ const devHosts = [...new Set(['localhost', '127.0.0.1', ...devDomains.map(host)]
 const failures = []
 const check = (ok, msg) => ok || failures.push(msg)
 
-check(manifest.id !== PLACEHOLDER_ID && /^\d+$/.test(manifest.id ?? ''), `manifest id "${manifest.id}" is not a real Figma plugin id`)
+check(/^\d+$/.test(manifest.id ?? ''), `manifest id "${manifest.id}" is not a real Figma plugin id`)
 for (const origin of PROD_DOMAINS) {
   check(allowed.includes(origin), `allowedDomains is missing ${origin}`)
 }

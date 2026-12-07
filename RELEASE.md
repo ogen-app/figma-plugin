@@ -98,11 +98,10 @@ every update after that. The first listing is tracked in
       owner, and a public plugin can't be moved to another owner later.
       Invite the other maintainers as contributors so more than one person
       can publish updates.
-- [ ] **Plugin id is real.** In Figma desktop, go to **Plugins → Development
-      → New plugin…**, create a plugin, and copy the generated `id` into
-      `manifest.json`, replacing the `ogen-send-to-ogen` placeholder. Commit
-      that change. The id never changes after this, so never regenerate it.
-      `verify:release` (and so the Release workflow) fails until it is set.
+- [x] **Plugin id is real.** `manifest.json` has the id Figma generated for
+      the plugin, `1711810638842076480`. It never changes, so never
+      regenerate it or create another plugin for Ogen. `verify:release` (and
+      so the Release workflow) fails on a manifest without a numeric id.
 - [ ] **Listing assets are ready.** See [Community listing](#community-listing).
 
 ### Every release
