@@ -9,7 +9,8 @@
 //
 //   npm install && npm run render         # from docs/community/artwork
 //
-// Needs Google Chrome (CHROME_PATH overrides where to find it) and network
+// Run `npm ci` at the repository root first: step 1 needs the plugin's own
+// dependencies. Needs Google Chrome (CHROME_PATH overrides where to find it) and network
 // access for Google Fonts and the getogen.com waves photo.
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -55,6 +56,9 @@ async function click(ui, text) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
+if (!existsSync(here('../../../node_modules/esbuild'))) {
+  throw new Error('The plugin build needs its dependencies: run `npm ci` at the repository root first.')
+}
 execFileSync(process.execPath, ['scripts/build.mjs', '--mode', 'dev'], { cwd: here('../../../'), stdio: 'inherit' })
 for (const dir of ['out/frames', 'out/panels', '../carousel']) await mkdir(here(dir), { recursive: true })
 if (!existsSync(here('out/waves.webp'))) {
