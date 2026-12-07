@@ -325,8 +325,6 @@ Release workflow attached to its draft GitHub release, because Figma uploads
 
 ## Open items
 
-- The manifest `id` is a placeholder until the plugin is created in Figma
-  (see [RELEASE.md](RELEASE.md) prerequisites).
 - The production API origin is assumed to be `https://api.getogen.com`. Update
   `manifest.json` and `scripts/origins.mjs` if it differs.
 - Production storage URLs must be on `https://plugin-assets.getogen.com`, the only
