@@ -102,7 +102,8 @@ every update after that. The first listing is tracked in
       the plugin, `1711810638842076480`. It never changes, so never
       regenerate it or create another plugin for Ogen. `verify:release` (and
       so the Release workflow) fails on a manifest without a numeric id.
-- [ ] **Listing assets are ready.** See [Community listing](#community-listing).
+- [ ] **Listing assets are ready.** See [Community listing](#community-listing):
+      the copy, the security answers and the images in `docs/community/`.
 
 ### Every release
 
@@ -195,13 +196,13 @@ Publish from the checkout of step 2, the same files you smoke-tested.
 1. In Figma desktop, open any file, then go to Figma menu → **Plugins →
    Manage plugins**.
 2. Select **Ogen** and click **Publish**.
-3. Fill in the form from [Community listing](#community-listing): name,
-   tagline, description, category, icon, thumbnail and carousel, support
-   contact, contributors, and the publishing profile (the Ogen team or
-   organization).
-4. Fill in the **security disclosure form**. It is optional, but fill it
-   in: it helps users and reviewers trust the plugin. See
-   [Data and security answers](#data-and-security-answers).
+3. Fill in the form from [`docs/community/listing.md`](docs/community/listing.md),
+   page by page: name, tagline, description, category, icon, thumbnail and
+   carousel, support contact, contributors, and the publishing profile (the
+   Ogen team or organization).
+4. Fill in the **security disclosure form** with the answers in the same
+   file. It is optional, but fill it in: it helps users and reviewers trust
+   the plugin.
 5. Submit. The listing shows **In review** until Figma approves it.
    Approval time varies with their queue. You can still publish fixes while
    the plugin is in review. If Figma rejects it, fix the feedback and
@@ -269,49 +270,28 @@ Know what it does before you use it
 
 Prefer publishing a known-good build (above): users keep working and the
 listing stays intact. If you do unpublish, do it from **Manage plugins**,
-and keep a copy of the listing copy (see [Community listing](#community-listing))
-so republishing is quick. Never **delete** the plugin: deletion can't be
+and republish from [`docs/community/listing.md`](docs/community/listing.md),
+which holds every field. Never **delete** the plugin: deletion can't be
 undone and also loses its installs and likes.
 
 ## Community listing
 
-Keep the copy and artwork in version control, for example under
-`docs/community/`, so updates to the listing get reviewed like code.
+The listing lives in [`docs/community/`](docs/community), so changes to it
+are reviewed like code:
 
-| Field | Value / spec |
-| -- | -- |
-| Name | Ogen |
-| Tagline | Send frames to your Ogen content bank or a campaign post in one click |
-| Description | What it does, the one-time Connect step, what gets sent (PNG/JPG at 1–3×, frame name and file name), and that SVG isn't supported |
-| Category | Design tools (or the closest marketing/export category Figma offers) |
-| Icon | `assets/icon-128.png` (128 × 128, rendered from `assets/icon.svg`). Figma's manifest has no icon field, so the icon only appears once it's uploaded here; development builds show Figma's default icon |
-| Thumbnail | 1920 × 1080 px |
-| Carousel | Up to 9 images or videos: Connect, Send screen, campaign tree, Result |
-| Support contact | A shared support address or URL, not a personal one |
-| Network access | Shown automatically from `allowedDomains` (`api.getogen.com`, `plugin-assets.getogen.com`) |
-| Contributors | Ogen maintainers who may publish updates |
-| Playground file | Optional: a sample file with a few frames to try |
+- [`listing.md`](docs/community/listing.md): the text for every field of the
+  publish form, in the form's order, and the security disclosure answers.
+- `thumbnail.png` and `carousel/`: the 1920 × 1080 images, rendered from the
+  real plugin UI. [`docs/community/README.md`](docs/community/README.md) says
+  how to render them again.
+- The icon is `assets/icon-128.png` (128 × 128, rendered from
+  `assets/icon.svg`). Figma's manifest has no icon field, so the icon only
+  appears once it's uploaded in the form; development builds show Figma's
+  default icon.
 
-### Data and security answers
-
-Facts for the security disclosure form:
-
-- **Data sent:** the PNG/JPG render of the selected frames, the frame name
-  and node id, and the Figma file name. Nothing else from the document is
-  read or sent.
-- **Where it goes:** only Ogen: the Ogen API (`api.getogen.com`) and Ogen's
-  storage (`plugin-assets.getogen.com`), which videos are uploaded to and board
-  media is downloaded from, through short-lived signed URLs the API issues. The plugin has no third-party services and no analytics.
-- **Authentication:** a one-time pairing in the browser gives the plugin a
-  revocable token, scoped to one Ogen workspace. The token can only upload
-  images and list campaign and post titles (never post text).
-- **Storage:** the token and the user's format and scale preference are kept
-  in `figma.clientStorage` on the user's machine. Nothing is stored on
-  Figma's servers.
-- **Figma permissions:** `currentuser`, used only to label the connection
-  "Figma · <name>" on the approval page.
-- **Revoking access:** use Disconnect in the plugin, or revoke the
-  connection in Ogen settings.
+Change the listing in `docs/community/` first, then in Figma. A release that
+widens `networkAccess` or sends new data updates the security answers there
+and in Figma.
 
 ## Non-production builds
 

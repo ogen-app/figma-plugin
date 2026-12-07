@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=IBM+Plex+Sans:wght@400;500&display=block" rel="stylesheet">
+<style>
+  /* Listing slides, 1920x1080, in getogen.com's look: Fraunces display type,
+     IBM Plex Sans body, teal accent, the Ogen waves photo. The plugin panels
+     are screenshots of the real plugin UI (render.mjs). */
+  :root {
+    --ink: oklch(19.57% .012 262);
+    --ink-2: oklch(53.52% .0225 258);
+    --teal: oklch(55% .0955 190.71);
+    --line: oklch(90.1% .0082 255);
+    --figma-blue: #0d99ff;
+  }
+  html, body { margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: var(--ink); font-family: 'IBM Plex Sans', sans-serif; position: relative; }
+
+  .copy { position: absolute; left: 120px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .kicker { font: italic 500 34px/1.2 Fraunces, serif; color: var(--ink); margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
+  .kicker .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+  h1 { font: 700 92px/1.02 Fraunces, serif; font-variation-settings: 'opsz' 144; letter-spacing: -.02em; margin: 0; }
+  h1 em { font-style: italic; font-weight: 700; color: var(--teal); }
+  .body { font-size: 32px; line-height: 1.45; color: var(--ink-2); margin-top: 36px; max-width: 600px; }
+  .brand { position: absolute; left: 120px; bottom: 72px; display: flex; align-items: center; gap: 14px; font: 600 30px/1 'IBM Plex Sans', sans-serif; }
+  .brand svg { width: 40px; height: 40px; border-radius: 8px; }
+  .step { position: absolute; left: 120px; top: 72px; font: 500 22px/1 'IBM Plex Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+
+  .stage { position: absolute; left: 860px; top: 72px; right: 72px; bottom: 72px; border-radius: 28px; overflow: hidden; background: #1d4b4a url(out/waves.webp) center / cover; }
+  .stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.18)); pointer-events: none; }
+
+  /* A slice of Figma canvas holding the demo frames. */
+  .canvas { position: absolute; left: 48px; top: 48px; bottom: 48px; right: 48px; border-radius: 16px; background-color: #f5f5f5; background-image: radial-gradient(#d9d9d9 1.2px, transparent 1.2px); background-size: 22px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow: hidden; }
+  .canvas, .win { z-index: 1; }
+  .fr { position: absolute; }
+  .fr img { display: block; width: 100%; height: 100%; }
+  .fr .label { position: absolute; left: 0; top: -22px; font: 500 13px/1 Inter, system-ui, sans-serif; color: #8a8a8a; white-space: nowrap; }
+  .fr.sel { outline: 2px solid var(--figma-blue); }
+  .fr.sel .label { color: var(--figma-blue); }
+  .fr .play { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.9); display: grid; place-items: center; font-size: 12px; color: #111; }
+
+  /* The plugin window, like Figma draws it around a plugin's iframe. */
+  .win { position: absolute; border-radius: 14px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.08); overflow: hidden; }
+  .win .bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 18px; border-bottom: 1px solid #e6e6e6; font: 600 16px/1 Inter, system-ui, sans-serif; color: #1e1e1e; }
+  .win .bar svg { width: 20px; height: 20px; border-radius: 4px; }
+  .win .bar .x { margin-left: auto; color: #8a8a8a; font-size: 20px; font-weight: 400; }
+  .win .panel { display: block; width: 100%; }
+  .win .crop { overflow: hidden; }
+
+  /* Single-panel slides: the window centred on the waves. */
+  .solo .win { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+</style>
+</head>
+<body>
+<script type="module">
+const MARK = 'M501.013 125.001C501.343 125.003 501.673 125.007 502.002 125.01C502.564 125.015 503.126 125.021 503.687 125.03C503.786 125.032 503.884 125.034 503.983 125.036C504.699 125.049 505.415 125.066 506.131 125.086C506.189 125.088 506.246 125.089 506.303 125.091C567.909 126.872 627.536 154.949 667.956 204.708L667.626 204.898C722.487 272.465 733.116 369.52 687.005 449.386L571.878 648.79L604.284 704.917C629.616 748.793 685.721 763.827 729.597 738.495C773.473 713.163 788.507 657.058 763.175 613.182L745.967 583.376L853.786 521.127L870.994 550.933C930.705 654.356 895.269 786.602 791.846 846.314C690.417 904.874 561.265 871.921 499.999 773.072C438.732 871.92 309.582 904.874 208.153 846.315C106.346 787.536 70.4185 658.47 126.277 555.801L129.005 550.933L142.336 527.841L250.156 590.09L236.825 613.182C211.493 657.058 226.526 713.163 270.402 738.495C314.278 763.827 370.383 748.794 395.715 704.918L428.12 648.79L312.994 449.385C268.268 371.918 276.924 278.279 327.549 211.065L327.218 210.873C368.101 156.641 431.049 126.234 495.957 125.036C495.97 125.036 495.983 125.036 495.996 125.035C496.633 125.024 497.27 125.016 497.907 125.01C498.111 125.008 498.314 125.006 498.518 125.004C499.003 125.001 499.487 125 499.972 125C500.319 125 500.666 125 501.013 125.001ZM499.647 249.519C484.255 249.607 468.674 253.575 454.39 261.822C410.514 287.155 395.481 343.259 420.813 387.136L500 524.291L579.186 387.136C604.518 343.26 589.485 287.156 545.609 261.823C531.106 253.45 515.268 249.488 499.647 249.519Z'
+const logo = `<svg viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="#0a0a0a"/><path fill="#fff" d="${MARK}"/></svg>`
+
+// Frames on the canvas: [key, label, left, top, width, height] in canvas px.
+const FR = {
+  ig: ['ig', 'IG · Launch carousel 1', 36, 64, 168, 210],
+  li: ['li', 'LI · Field Kit is here', 220, 64, 150, 150],
+  x: ['x', 'X · Three things we learned', 36, 330, 334, 188],
+  reel: ['reel', 'Reel · Behind the scenes', 36, 576, 124, 220],
+}
+
+const SLIDES = {
+  thumbnail: {
+    kicker: 'Ogen for Figma',
+    title: 'Send frames to Ogen in <em>one click.</em>',
+    body: 'Put finished designs in your content bank or attach them to a campaign post, straight from Figma.',
+    panel: 'send-bank', frames: ['ig', 'li', 'x', 'reel'], selected: ['ig', 'li', 'x'],
+  },
+  '1-connect': {
+    step: '1 · Connect',
+    title: 'Connect <em>once.</em>',
+    body: 'Click Connect, approve in your browser, and the plugin remembers your Ogen workspace.',
+    panel: 'connect', frames: ['ig', 'li', 'x', 'reel'], selected: [],
+  },
+  '2-send': {
+    step: '2 · Send',
+    title: 'Send frames to your <em>content bank.</em>',
+    body: 'Select frames, pick PNG or JPG at 1×, 2× or 3×, and send. Ogen writes alt text for each image.',
+    panel: 'send-bank', frames: ['ig', 'li', 'x', 'reel'], selected: ['ig', 'li', 'x'],
+  },
+  '3-campaign': {
+    step: '3 · Campaigns',
+    title: 'Or straight to a <em>campaign post.</em>',
+    body: 'Find the post by campaign and date. Posts already scheduled or published stay locked.',
+    panel: 'send-campaign', solo: true, scale: 1.22,
+  },
+  '4-result': {
+    step: '4 · Done',
+    title: 'See what <em>landed.</em>',
+    body: 'Every frame shows its result, and Open in Ogen takes you straight to it.',
+    panel: 'result', frames: ['ig', 'li', 'x', 'reel'], selected: ['ig', 'li', 'x'],
+  },
+  '5-video': {
+    step: '5 · Video',
+    title: 'Animated frames go <em>as video.</em>',
+    body: 'Frames animated with Figma Motion export as MP4 or WebM and attach to a post that takes video.',
+    panel: 'video', frames: ['ig', 'li', 'x', 'reel'], selected: ['reel'],
+  },
+  '6-boards': {
+    step: '6 · Boards',
+    title: 'Plan a campaign <em>as a board.</em>',
+    body: 'Lay out a campaign’s posts by date as placeholders, sync when plans change, and send each frame to its post.',
+    panel: 'boards', solo: true, crop: 1000,
+  },
+}
+
+const name = new URLSearchParams(location.search).get('slide') || 'thumbnail'
+const s = SLIDES[name]
+
+const frames = (s.frames ?? []).map((k) => {
+  const [key, label, l, t, w, h] = FR[k]
+  const sel = s.selected.includes(k) ? ' sel' : ''
+  const play = k === 'reel' ? '<span class="play">▶</span>' : ''
+  return `<div class="fr${sel}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"><span class="label">${label}</span><img src="out/frames/${key}.png">${play}</div>`
+}).join('')
+
+// Panel screenshots are 2x of a 360px-wide UI; show them at 1.4x.
+const scale = s.scale ?? 1.4
+const w = 360 * scale
+const crop = s.crop ? `style="height:${(s.crop / 2) * scale}px"` : ''
+const win = `<div class="win" style="width:${w}px${s.solo ? '' : ';right:48px;top:50%;transform:translateY(-50%)'}">
+  <div class="bar">${logo}Ogen<span class="x">×</span></div>
+  <div class="crop" ${crop}><img class="panel" src="out/panels/${s.panel}.png"></div>
+</div>`
+
+document.body.innerHTML = `
+  ${s.step ? `<div class="step">${s.step}</div>` : ''}
+  <div class="copy">
+    ${s.kicker ? `<div class="kicker"><span class="dot"></span>${s.kicker}</div>` : ''}
+    <h1>${s.title}</h1>
+    <p class="body">${s.body}</p>
+  </div>
+  <div class="brand">${logo}Ogen</div>
+  <div class="stage${s.solo ? ' solo' : ''}">
+    ${s.solo ? '' : `<div class="canvas">${frames}</div>`}
+    ${win}
+  </div>`
+window.SLIDE_NAMES = Object.keys(SLIDES)
+await document.fonts.ready
+await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r)))))
+document.body.dataset.ready = '1'
+</script>
+</body>
+</html>
