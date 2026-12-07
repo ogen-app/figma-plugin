@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+  /* Demo social-post designs for a made-up studio, "Fieldnote". Each .f is
+     rendered on its own at its exact size by render.mjs. */
+  :root { --forest: #1f3d2b; --orange: #e8743b; --cream: #f4ede1; --ink: #1b1b18; }
+  body { margin: 0; }
+  .f { position: relative; overflow: hidden; font-family: Inter, sans-serif; display: none; }
+  .f.on { display: block; }
+  .mark { position: absolute; font: 600 30px/1 Inter, sans-serif; letter-spacing: .02em; }
+  .serif { font-family: 'DM Serif Display', serif; font-weight: 400; }
+
+  #ig { width: 1080px; height: 1350px; background: var(--cream); color: var(--ink); }
+  #ig .sun { position: absolute; width: 760px; height: 760px; border-radius: 50%; background: var(--orange); right: -180px; top: -160px; }
+  #ig h1 { position: absolute; left: 90px; bottom: 300px; margin: 0; font-size: 168px; line-height: .95; letter-spacing: -.01em; }
+  #ig h1 em { color: var(--forest); }
+  #ig p { position: absolute; left: 96px; bottom: 190px; margin: 0; font-size: 40px; color: #4a4a42; }
+  #ig .mark { left: 96px; bottom: 90px; color: var(--forest); }
+  #ig .dots { position: absolute; right: 96px; bottom: 96px; display: flex; gap: 14px; }
+  #ig .dots i { width: 18px; height: 18px; border-radius: 50%; background: #cfc6b4; }
+  #ig .dots i:first-child { background: var(--forest); }
+
+  #li { width: 1200px; height: 1200px; background: var(--forest); color: var(--cream); }
+  #li .kicker { position: absolute; left: 100px; top: 110px; font: 600 34px Inter, sans-serif; color: var(--orange); letter-spacing: .08em; text-transform: uppercase; }
+  #li h1 { position: absolute; left: 96px; top: 190px; right: 96px; margin: 0; font-size: 132px; line-height: 1; }
+  #li .card { position: absolute; left: 100px; right: 100px; bottom: 210px; height: 230px; border-radius: 28px; background: rgba(244,237,225,.08); border: 2px solid rgba(244,237,225,.18); display: flex; align-items: center; gap: 36px; padding: 0 56px; font-size: 40px; }
+  #li .card b { font-size: 96px; font-family: 'DM Serif Display', serif; font-weight: 400; color: var(--orange); }
+  #li .mark { left: 100px; bottom: 100px; color: var(--cream); }
+
+  #x { width: 1600px; height: 900px; background: #fbf8f2; color: var(--ink); }
+  #x h1 { position: absolute; left: 110px; top: 110px; margin: 0; font-size: 104px; line-height: 1; width: 720px; }
+  #x ol { position: absolute; left: 900px; top: 130px; right: 110px; margin: 0; padding: 0; list-style: none; display: grid; gap: 42px; }
+  #x li { display: grid; grid-template-columns: 90px 1fr; font-size: 44px; line-height: 1.2; }
+  #x li span { font: 400 72px/1 'DM Serif Display', serif; color: var(--orange); }
+  #x .mark { left: 114px; bottom: 100px; color: var(--forest); }
+  #x .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: var(--forest); }
+
+  #reel { width: 1080px; height: 1920px; background: linear-gradient(180deg, #24493a 0%, #13271d 100%); color: var(--cream); }
+  #reel .frame { position: absolute; left: 90px; right: 90px; top: 360px; height: 900px; border-radius: 36px; background: #e9dfcd; overflow: hidden; }
+  #reel .frame .s1 { position: absolute; left: 70px; top: 80px; width: 420px; height: 560px; border-radius: 20px; background: var(--orange); transform: rotate(-6deg); }
+  #reel .frame .s2 { position: absolute; right: 70px; top: 170px; width: 380px; height: 520px; border-radius: 20px; background: var(--forest); transform: rotate(5deg); }
+  #reel .frame .s3 { position: absolute; left: 250px; bottom: -60px; width: 400px; height: 300px; border-radius: 20px; background: #fbf8f2; transform: rotate(-2deg); }
+  #reel h1 { position: absolute; left: 90px; right: 90px; top: 1340px; margin: 0; font-size: 140px; line-height: 1; }
+  #reel p { position: absolute; left: 96px; top: 1660px; margin: 0; font-size: 40px; color: #cfd8c8; }
+  #reel .mark { left: 96px; top: 140px; color: var(--cream); }
+  #reel .play { position: absolute; right: 96px; top: 120px; width: 84px; height: 84px; border-radius: 50%; background: rgba(244,237,225,.15); display: grid; place-items: center; font-size: 34px; }
+</style>
+</head>
+<body>
+  <div class="f" id="ig">
+    <div class="sun"></div>
+    <h1 class="serif">Field Kit<br>is <em>here.</em></h1>
+    <p>Plan a quarter of posts in one afternoon.</p>
+    <div class="mark">FIELDNOTE</div>
+    <div class="dots"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="f" id="li">
+    <div class="kicker">New · Field Kit</div>
+    <h1 class="serif">Your notes, turned into a month of posts.</h1>
+    <div class="card"><b>12</b><span>templates for launches, stories and weekly notes</span></div>
+    <div class="mark">FIELDNOTE</div>
+  </div>
+
+  <div class="f" id="x">
+    <h1 class="serif">Three things we learned building Field Kit</h1>
+    <ol>
+      <li><span>1</span>Start with the brief, not the calendar.</li>
+      <li><span>2</span>One idea per post beats three.</li>
+      <li><span>3</span>Show the work; people trust the mess.</li>
+    </ol>
+    <div class="mark">FIELDNOTE</div>
+    <div class="bar"></div>
+  </div>
+
+  <div class="f" id="reel">
+    <div class="mark">FIELDNOTE</div>
+    <div class="play">▶</div>
+    <div class="frame"><div class="s1"></div><div class="s2"></div><div class="s3"></div></div>
+    <h1 class="serif">Behind the scenes</h1>
+    <p>How Field Kit came together, in 8 seconds.</p>
+  </div>
+</body>
+</html>

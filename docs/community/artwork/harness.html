@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  iframe { display: block; border: 0; width: 360px; height: 540px; }
+</style>
+</head>
+<body>
+<iframe id="ui" src="/ui.html"></iframe>
+<script type="module">
+// Plays Figma's main thread for the plugin UI: answers its RPCs and pushes
+// init, selection and thumbnails, per ?scene=.
+const scene = new URLSearchParams(location.search).get('scene') || 'send-bank'
+const frame = document.getElementById('ui')
+const toUi = (msg) => frame.contentWindow.postMessage({ pluginMessage: msg }, '*')
+
+const FRAMES = {
+  ig: { id: '12:1', name: 'IG · Launch carousel 1', type: 'FRAME', width: 1080, height: 1350, x: 0, y: 0, png: '/out/frames/ig.png' },
+  li: { id: '12:7', name: 'LI · Field Kit is here', type: 'FRAME', width: 1200, height: 1200, x: 1180, y: 0, png: '/out/frames/li.png' },
+  x: { id: '12:12', name: 'X · Three things we learned', type: 'FRAME', width: 1600, height: 900, x: 2480, y: 0, png: '/out/frames/x.png' },
+  reel: { id: '14:2', name: 'Reel · Behind the scenes', type: 'FRAME', width: 1080, height: 1920, x: 0, y: 1500, png: '/out/frames/reel.png', animation: { durationSec: 8, frame: { id: '14:2', name: 'Reel · Behind the scenes', width: 1080, height: 1920 } } },
+}
+
+const SCENES = {
+  connect: { session: false, selection: ['ig', 'li', 'x'] },
+  'send-bank': { selection: ['ig', 'li', 'x'] },
+  'send-campaign': { selection: ['ig', 'li', 'x'] },
+  result: { selection: ['ig', 'li', 'x'] },
+  video: { selection: ['reel'], prefs: { format: 'PNG', scale: 2, video: true, videoFormat: 'MP4', videoQuality: 'HIGH', videoScale: 1 } },
+  boards: { selection: [], command: 'boards' },
+}
+const cfg = SCENES[scene]
+const session = { token: 'ogp_demo', workspace: { id: 'ws_demo', name: 'Fieldnote Studio' }, user: { id: 'usr_demo', name: 'Maya Chen' } }
+const prefs = cfg.prefs ?? { format: 'PNG', scale: 2, video: false, videoFormat: 'MP4', videoQuality: 'HIGH', videoScale: 1 }
+
+const bytesOf = async (url) => new Uint8Array(await (await fetch(url)).arrayBuffer())
+const items = cfg.selection.map((k) => {
+  const { png, ...item } = FRAMES[k]
+  return item
+})
+
+async function sendSelection() {
+  toUi({ type: 'selection', items, skipped: 0 })
+  for (const k of cfg.selection) toUi({ type: 'thumbnail', id: FRAMES[k].id, bytes: await bytesOf(FRAMES[k].png) })
+}
+
+const rpc = {
+  storageGet: ({ key }) => (key === 'ogen' ? (cfg.session === false ? null : session) : prefs),
+  storageSet: () => null,
+  storageDelete: () => null,
+  exportNode: async ({ nodeId }) => {
+    const f = Object.values(FRAMES).find((x) => x.id === nodeId)
+    await new Promise((r) => setTimeout(r, 250))
+    return { bytes: await bytesOf(f.png), nodeId, nodeName: f.name, fileName: 'Field Kit launch' }
+  },
+  exportVideo: async ({ nodeId }) => ({ bytes: new Uint8Array(4096), nodeId, nodeName: FRAMES.reel.name, fileName: 'Field Kit launch' }),
+  boardsList: () => [{ pageId: '30:1', pageName: '🗓 Customer stories', campaignId: 'cmp_stories', workspaceId: 'ws_demo', lastSyncedAt: new Date(Date.now() - 2 * 60_000).toISOString(), copy: false }],
+  boardCreate: () => ({ pageId: '31:1', placeholders: 5, frames: [] }),
+  boardSync: () => ({ summary: 'Up to date', counts: { added: 0, deleted: 0, moved: 0, changed: 0 }, nodeIds: [], lastSyncedAt: new Date().toISOString(), seedable: [] }),
+  boardOpen: () => null,
+  markSent: () => null,
+}
+
+window.addEventListener('message', async (e) => {
+  const msg = e.data?.pluginMessage
+  if (!msg) return
+  if (msg.type === 'ready') {
+    toUi({ type: 'init', userName: 'Maya Chen', fileName: 'Field Kit launch', command: cfg.command ?? 'send', board: null })
+  } else if (msg.type === 'request-selection') {
+    await sendSelection()
+  } else if (msg.type === 'resize') {
+    frame.style.height = `${Math.round(Math.min(Math.max(msg.height, 400), 800))}px`
+  } else if (msg.type === 'rpc') {
+    try {
+      toUi({ type: 'rpc-result', id: msg.id, ok: true, value: await rpc[msg.method](msg.params) })
+    } catch (err) {
+      toUi({ type: 'rpc-result', id: msg.id, ok: false, error: String(err) })
+    }
+  }
+})
+</script>
+</body>
+</html>
