@@ -86,17 +86,19 @@ describe('verify-release', () => {
     expect(out).toContain('spike readout')
   })
 
-  it('passes a prod build, short of the real plugin id until it is set', () => {
+  it('passes a prod build', () => {
     execFileSync('node', ['scripts/build.mjs', '--mode', 'prod'], { stdio: 'pipe' })
     const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
-    const out = verify('--tag', `v${version}`)
-    if (out !== '') {
-      expect(out.trim().split('\n').slice(1)).toEqual([expect.stringContaining('is not a real Figma plugin id')])
-    }
+    expect(verify('--tag', `v${version}`)).toBe('')
   })
 
   it('passes a prod build with a real plugin id', () => {
     expect(verify('--dir', release(() => {}))).toBe('')
+  })
+
+  it('rejects a manifest without a real plugin id', () => {
+    const dir = release((m) => (m.id = 'ogen-send-to-ogen'))
+    expect(verify('--dir', dir)).toContain('manifest id "ogen-send-to-ogen" is not a real Figma plugin id')
   })
 
   it('rejects any allowedDomains entry beyond the production origins', () => {
