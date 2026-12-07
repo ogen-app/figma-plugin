@@ -1,7 +1,7 @@
 {
   "name": "@ogen-app/figma-plugin",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Ogen Figma plugin: send selected frames to an Ogen workspace",
   "type": "module",
   "engines": {
