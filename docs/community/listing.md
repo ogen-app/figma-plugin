@@ -26,7 +26,7 @@ Ogen turns what you know into a steady week of posts. This plugin brings your Fi
 Send to Ogen
 • Select frames and send them to your Ogen content bank, or attach them straight to a post in one of your campaigns.
 • Export as PNG or JPG at 1×, 2× or 3×. Ogen writes alt text for every image.
-• Frames you've already sent are recognised, so nothing is uploaded twice.
+• Images you've already sent are recognised, so Ogen doesn't save them twice.
 • Frames animated with Figma Motion can go as MP4 or WebM video to a post that takes video.
 
 Campaign boards

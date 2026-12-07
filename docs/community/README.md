@@ -27,6 +27,7 @@ screenshot of the real plugin UI. `artwork/render.mjs`:
    (`slides.html`), and writes `thumbnail.png` and `carousel/*.png`.
 
 ```sh
+npm ci                     # from the repository root: the plugin build needs it
 cd docs/community/artwork
 npm install
 npm run render
